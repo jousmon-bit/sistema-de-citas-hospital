@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Médicos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div>
+        Conectado como:
+        <strong sec:authentication="name">admin</strong>
+
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+
+    <h1>Médicos del Sistema</h1>
+
+    <a th:href="@{/medicos/nuevo}">+ Agregar Médico</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Especialidad</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="medico : ${medicos}">
+                <td th:text="${medico.id}"></td>
+                <td th:text="${medico.nombre}"></td>
+                <td th:text="${medico.cedula}"></td>
+                <td th:text="${medico.especialidad}"></td>
+                <td th:text="${medico.telefono}"></td>
+                <td th:text="${medico.email}"></td>
+                <td th:text="${medico.activo ? 'Sí' : 'No'}"></td>
+
+                <td>
+                    <a th:href="@{/medicos/editar/{id}(id=${medico.id})}">Editar</a>
+                    |
+                    <a th:href="@{/medicos/desactivar/{id}(id=${medico.id})}">Desactivar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">Volver al panel</a>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>Iniciar Sesión</h1>
+
+    <p th:if="${param.error}" style="color:red">
+        Correo o contraseña incorrectos.
+    </p>
+
+    <p th:if="${param.logout}" style="color:green">
+        Sesión cerrada con éxito.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+        <label>Correo:</label>
+        <input type="email" name="username"><br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" name="password"><br><br>
+
+        <button type="submit">Ingresar</button>
+    
+    </form>
+
+    <br><br>
+
+    <a th:href="@{/recuperar}">
+        ¿Olvidó su contraseña?
+    </a>
+
+</body>
+</html>

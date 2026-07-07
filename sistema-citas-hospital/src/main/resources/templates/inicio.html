@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <h1>
+        Bienvenido,
+        <span sec:authentication="name">usuario</span>
+    </h1>
+
+    <p>Página de inicio del usuario.</p>
+
+    <a th:href="@{/perfil}">Editar mi perfil</a>
+    <br><br>
+
+    <div sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/}">
+            Ir al panel de administración
+        </a>
+    </div>
+
+    <br><br>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+</body>
+</html>

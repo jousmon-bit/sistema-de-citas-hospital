@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div>
+        Conectado como:
+        <strong sec:authentication="name">admin</strong>
+
+        (<span sec:authentication="principal.authorities"></span>)
+
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+
+    <h1>Usuarios del Sistema</h1>
+
+    <a th:href="@{/usuarios/nuevo}">
+        + Agregar Usuario
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="8">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Contacto</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="usuario : ${usuarios}">
+
+                <td th:text="${usuario.id}"></td>
+                <td th:text="${usuario.nombre}"></td>
+                <td th:text="${usuario.cedula}"></td>
+                <td th:text="${usuario.contacto}"></td>
+                <td th:text="${usuario.email}"></td>
+                <td th:text="${usuario.rol}"></td>
+
+                <td th:text="${usuario.activo ? 'Sí' : 'No'}"></td>
+
+                <td>
+
+                    <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}">
+                        Editar
+                    </a>
+
+                    |
+
+                    <a th:href="@{/usuarios/desactivar/{id}(id=${usuario.id})}">
+                        Desactivar
+                    </a>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">
+        Volver al panel
+    </a>
+
+</body>
+</html>

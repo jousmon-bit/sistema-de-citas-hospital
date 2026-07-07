@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Disponibilidades</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div>
+        Conectado como:
+        <strong sec:authentication="name">admin</strong>
+
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+
+    <h1>Disponibilidades de Médicos</h1>
+
+    <a th:href="@{/disponibilidades/nueva}">+ Agregar Disponibilidad</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Médico</th>
+                <th>Especialidad</th>
+                <th>Fecha</th>
+                <th>Hora Inicio</th>
+                <th>Hora Fin</th>
+                <th>Ocupada</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="disponibilidad : ${disponibilidades}">
+                <td th:text="${disponibilidad.id}"></td>
+                <td th:text="${disponibilidad.medico.nombre}"></td>
+                <td th:text="${disponibilidad.medico.especialidad}"></td>
+                <td th:text="${disponibilidad.fecha}"></td>
+                <td th:text="${disponibilidad.horaInicio}"></td>
+                <td th:text="${disponibilidad.horaFin}"></td>
+                <td th:text="${disponibilidad.ocupada ? 'Sí' : 'No'}"></td>
+
+                <td>
+                    <a th:href="@{/disponibilidades/editar/{id}(id=${disponibilidad.id})}">Editar</a>
+                    |
+                    <a th:href="@{/disponibilidades/eliminar/{id}(id=${disponibilidad.id})}">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">Volver al panel</a>
+
+</body>
+</html>

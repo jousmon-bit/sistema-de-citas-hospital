@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${disponibilidad.id == null} ? 'Nueva Disponibilidad' : 'Editar Disponibilidad'">
+        Disponibilidad
+    </title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1 th:text="${disponibilidad.id == null} ? 'Nueva Disponibilidad' : 'Editar Disponibilidad'">
+        Disponibilidad
+    </h1>
+    
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+    <form th:action="@{/disponibilidades/guardar}" method="post" th:object="${disponibilidad}">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Médico:</label><br>
+        <select th:field="*{medico}">
+            <option th:each="medico : ${medicos}"
+                    th:value="${medico.id}"
+                    th:text="${medico.nombre + ' - ' + medico.especialidad}">
+            </option>
+        </select>
+        <br><br>
+
+        <label>Fecha:</label><br>
+        <input type="date" th:field="*{fecha}"><br><br>
+
+        <label>Hora Inicio:</label><br>
+        <input type="time" th:field="*{horaInicio}"><br><br>
+
+        <label>Hora Fin:</label><br>
+        <input type="time" th:field="*{horaFin}"><br><br>
+
+        <label>Ocupada:</label>
+        <input type="checkbox" th:field="*{ocupada}"><br><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <br>
+
+    <a th:href="@{/disponibilidades}">Volver a la lista</a>
+
+</body>
+</html>

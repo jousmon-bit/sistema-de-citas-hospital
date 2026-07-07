@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${medico.id == null} ? 'Nuevo Médico' : 'Editar Médico'">
+        Médico
+    </title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1 th:text="${medico.id == null} ? 'Nuevo Médico' : 'Editar Médico'">
+        Médico
+    </h1>
+
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+    <form th:action="@{/medicos/guardar}" method="post" th:object="${medico}">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre:</label><br>
+        <input type="text" th:field="*{nombre}"><br><br>
+
+        <label>Cédula:</label><br>
+        <input type="text" th:field="*{cedula}"><br><br>
+
+        <label>Especialidad:</label><br>
+        <input type="text" th:field="*{especialidad}"><br><br>
+
+        <label>Teléfono:</label><br>
+        <input type="text" th:field="*{telefono}"><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" th:field="*{email}"><br><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <br>
+
+    <a th:href="@{/medicos}">Volver a la lista</a>
+
+</body>
+</html>

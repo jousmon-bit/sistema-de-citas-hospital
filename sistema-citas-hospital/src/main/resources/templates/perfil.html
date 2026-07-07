@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Mi Perfil</h1>
+
+    <form th:action="@{/perfil}" method="post" th:object="${usuario}">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre:</label><br>
+        <input type="text" th:field="*{nombre}">
+        <br><br>
+
+        <label>Cédula:</label><br>
+        <input type="text" th:field="*{cedula}">
+        <br><br>
+
+        <label>Contacto:</label><br>
+        <input type="text" th:field="*{contacto}">
+        <br><br>
+
+        <label>Correo:</label><br>
+        <input type="email" th:field="*{email}">
+        <br><br>
+
+        <label>Nueva contraseña:</label><br>
+        <input type="password" th:field="*{password}">
+        <br><br>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <br>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+
+</body>
+</html>
